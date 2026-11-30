@@ -4,10 +4,12 @@ using Application.Common.Interfaces.Queries;
 using Application.Products.Commands;
 using Domain.Products;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers;
 
+[Authorize]
 [Route("products")]
 [ApiController]
 public class ProductsController(

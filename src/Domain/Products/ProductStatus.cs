@@ -29,6 +29,8 @@ public class ProductStatus : ValueObject
         return status;
     }
 
+    public override string ToString() => Value;
+
     public static ProductStatus Active => new(ProductStatusValues.Active);
     public static ProductStatus Inactive => new(ProductStatusValues.Inactive);
 

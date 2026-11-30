@@ -29,6 +29,19 @@ public class ProductsControllerTests : BaseIntegrationTest, IAsyncLifetime
         _updateProductRoute = $"products/{_secondTestProduct.Id}";
     }
 
+    [Fact]
+    public async Task ShouldReturnUnauthorizedWithoutToken()
+    {
+        // Arrange
+        var client = Factory.CreateClient();
+
+        // Act
+        var response = await client.GetAsync("products");
+
+        // Assert
+        response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+    }
+
     [Theory]
     [InlineData("weight", 1)]
     [InlineData("colour", 0)]
